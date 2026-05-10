@@ -1,0 +1,12 @@
+server:
+  port: 0
+spring:
+  application:
+    name: MetadataMicroservice
+  kafka:
+    consumer:
+      bootstrap-servers: localhost:9092,localhost:9094,localhost:9096
+      group-id: conversion-pdf-event
+      properties:
+        spring.json.trusted.packages: "*"
+      isolation-level: read_committed
