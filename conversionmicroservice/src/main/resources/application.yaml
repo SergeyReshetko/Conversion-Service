@@ -1,0 +1,55 @@
+server:
+  port: 0
+spring:
+  application:
+    name: ConversionService
+  kafka:
+    bootstrap-servers: localhost:9092,localhost:9094,localhost:9096
+    producer:
+      acks: all
+      properties:
+        enable:
+          idempotence: true
+        max:
+          in:
+            flight:
+              requests:
+                per:
+                  connection: 5
+      delivery:
+        timeout:
+          ms: 120000
+      linger:
+        ms: 10
+      request:
+        timeout:
+          ms: 30000
+      compression:
+        type: none
+      batch:
+        size: 16384
+      buffer:
+        memory: 33554432
+minio:
+  endpoint: http://localhost:9000
+  access-key: user
+  secret-key: user12345
+  bucket-source: source-bucket
+  bucket-target: pdf-bucket
+conversion:
+  pdf:
+    topic: conversion-pdf-topic
+  temp-dir: ${java.io.tmpdir}conversion
+  startup:
+    enabled: false
+logging:
+  level:
+    com.conversionservice.service: DEBUG
+    org.apache.pdfbox: WARN
+    io.minio: DEBUG
+    okhttp3: DEBUG
+    org:
+      springframework:
+        kafka:
+          transaction: DEBUG
+    com.conversionservice: DEBUG
